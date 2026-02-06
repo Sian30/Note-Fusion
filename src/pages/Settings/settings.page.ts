@@ -1,0 +1,12 @@
+import { Component } from '@angular/core';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton } from '@ionic/angular/standalone';
+
+@Component({
+  selector: 'app-settings',
+  templateUrl: 'settings.page.html',
+  styleUrls: ['settings.page.scss'],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton],
+})
+export class SettingsPage {
+  constructor() {}
+}

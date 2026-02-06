@@ -1,0 +1,73 @@
+<!-- src/app/pages/dashboard/dashboard.page.html -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/settings">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Welcome back!</ion-card-title>
+            <ion-card-subtitle>Your Study Groups</ion-card-subtitle>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <!-- Groups Grid -->
+    <ion-row>
+      <ion-col size="12" size-md="6" *ngFor="let group of userGroups">
+        <app-group-card [group]="group"></app-group-card>
+      </ion-col>
+      
+      <!-- Create Group Card -->
+      <ion-col size="12" size-md="6">
+        <ion-card button (click)="createGroup()">
+          <ion-card-content class="create-group-card">
+            <ion-icon name="add-circle-outline" size="large"></ion-icon>
+            <h2>Create New Group</h2>
+            <p>Start a new study group</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <!-- Quick Actions -->
+    <ion-row>
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Quick Actions</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-grid>
+              <ion-row>
+                <ion-col size="6">
+                  <ion-button expand="block" routerLink="/note-upload">
+                    <ion-icon name="camera-outline" slot="start"></ion-icon>
+                    Upload Notes
+                  </ion-button>
+                </ion-col>
+                <ion-col size="6">
+                  <ion-button expand="block" routerLink="/quiz">
+                    <ion-icon name="help-circle-outline" slot="start"></ion-icon>
+                    Take Quiz
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
